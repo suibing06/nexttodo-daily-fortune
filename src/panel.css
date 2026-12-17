@@ -1,0 +1,48 @@
+body {
+  margin: 0;
+  background: transparent;
+}
+
+.fortune {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px var(--nt-space);
+  border-radius: var(--nt-radius);
+  background: var(--nt-group);
+  color: var(--nt-text);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.fortune .today {
+  flex: none;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.fortune .do {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--nt-text-variant);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Hidden: a quiet line in the flow of the list, like the bare rows of other panels. */
+.fortune.hidden {
+  padding: 8px 0;
+  background: transparent;
+  font-size: 13px;
+  color: var(--nt-text-variant);
+}
+
+.fortune .line {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

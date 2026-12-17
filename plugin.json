@@ -1,0 +1,26 @@
+{
+  "name": { "zh": "今日运势", "en": "Daily Fortune" },
+  "description": {
+    "zh": "每天一签：宜忌、气运值和今日幸运任务，仅供娱乐",
+    "en": "A daily fortune with do's and don'ts, a luck score and a lucky task — just for fun"
+  },
+  "author": { "name": "suibing06", "url": "https://github.com/suibing06" },
+  "version": "1.0.0",
+  "api": "1.0",
+  "categories": ["tool"],
+  "icon": "icon.svg",
+  "screenshots": [
+    "screenshots/01-fortune-light.jpg",
+    "screenshots/02-fortune-dark.jpg",
+    "screenshots/03-panel-light.jpg",
+    "screenshots/04-settings-dark.jpg",
+    "screenshots/05-fortune-phone.jpg"
+  ],
+  "screens": ["phone", "computer"],
+  "permissions": ["read"],
+  "pages": [
+    { "id": "fortune", "title": { "zh": "今日运势", "en": "Fortune" }, "icon": "icon.svg", "file": "index.html" }
+  ],
+  "panels": [{ "id": "today", "at": "next", "file": "next.html" }],
+  "settings": "settings.html"
+}

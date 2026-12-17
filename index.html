@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <body>
+    <main>
+      <header class="head">
+        <h1 id="title" class="sr-only"></h1>
+        <p id="date" class="date"></p>
+      </header>
+
+      <article class="card" aria-labelledby="title">
+        <div class="sign-row">
+          <div class="tier-wrap">
+            <span id="tier-name" class="tier-name"></span>
+          </div>
+          <div class="score-wrap">
+            <span id="luck-label" class="label"></span>
+            <span class="score"><span id="score"></span><span class="score-max">/ 100</span></span>
+          </div>
+        </div>
+
+        <div id="bar" class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+          <span id="bar-fill" class="bar-fill"></span>
+        </div>
+
+        <div class="hex-line">
+          <span id="hex-label" class="label"></span>
+          <span id="hexagram" class="hex-name"></span>
+        </div>
+
+        <div class="fortune-cols">
+          <section class="fortune-col">
+            <h2 id="yi-heading" class="section-title yi-title"></h2>
+            <ul id="yi-list" class="items"></ul>
+          </section>
+          <section class="fortune-col">
+            <h2 id="ji-heading" class="section-title ji-title"></h2>
+            <ul id="ji-list" class="items"></ul>
+          </section>
+        </div>
+
+        <div class="lucky">
+          <div class="lucky-cell">
+            <span id="lucky-color-label" class="lucky-label"></span>
+            <span id="lucky-color" class="lucky-value"></span>
+          </div>
+          <div class="lucky-cell">
+            <span id="lucky-number-label" class="lucky-label"></span>
+            <span id="lucky-number" class="lucky-value"></span>
+          </div>
+          <div class="lucky-cell">
+            <span id="lucky-object-label" class="lucky-label"></span>
+            <span id="lucky-object" class="lucky-value"></span>
+          </div>
+        </div>
+
+        <section class="task-block">
+          <h2 id="task-heading" class="section-title task-heading"></h2>
+          <div id="task-slot"></div>
+        </section>
+
+        <blockquote id="verse" class="verse"></blockquote>
+        <p id="fun-note" class="fun-note"></p>
+      </article>
+
+      <section class="copy-panel" aria-labelledby="copy">
+        <nt-button id="copy" variant="tonal"></nt-button>
+        <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+        <textarea id="copy-text" rows="5" readonly spellcheck="false" autocomplete="off"></textarea>
+        <p id="copy-hint" class="copy-hint"></p>
+      </section>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
