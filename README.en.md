@@ -4,15 +4,11 @@
 
 Open NextTodo each day and draw today's fortune slip: a rating, a luck score, things to do and avoid, a lucky color, number and object, a verse, and one "today's lucky task". The first "Do" item and the lucky task point at real tasks that are ready in Next, and tapping the lucky task opens it. It is for anyone who wants a small, light ritual around their to-do list — open the plugin page and it is there, with nothing to set up. You can also keep a compact version at the top of Next and switch between a Gentle and a Sharp style in the settings.
 
-| Daily Fortune (light) | Daily Fortune (dark) |
+| Daily Fortune page | Top of Next panel |
 | :---: | :---: |
-| ![Daily Fortune page (light): rating, luck score, do and avoid, lucky things and today's lucky task](screenshots/01-fortune-light.jpg) | ![Daily Fortune page (dark)](screenshots/02-fortune-dark.jpg) |
-| **Top of Next panel** | **Settings (dark)** |
-| ![Compact fortune panel at the top of Next](screenshots/03-panel-light.jpg) | ![Daily Fortune settings](screenshots/04-settings-dark.jpg) |
-| **Phone layout** | All five are real NextTodo screenshots: two light, two dark, one phone |
-| ![Daily Fortune on a narrow phone layout](screenshots/05-fortune-phone.jpg) | |
+| ![Daily Fortune page: rating, luck score, do and avoid, lucky things and today's lucky task](screenshots/01-fortune-light.jpg) | ![Compact fortune panel at the top of Next](screenshots/02-panel-light.jpg) |
 
-The screenshots show the Chinese interface. The English UI translates the buttons, labels and sign names, while the fortune content stays Chinese (see Notes).
+Both are real NextTodo screenshots in the light theme. They show the Chinese interface; the English UI translates the buttons, labels and sign names, while the fortune content stays Chinese (see Notes).
 
 ## Features
 
@@ -68,7 +64,7 @@ The five lines follow the spec. The lucky task is not part of this text (open it
 - **The copied text omits the lucky task** to match the five-line format in the spec; the lucky task is still clickable on the page.
 - **The current API has no clipboard**: NextTodo 1.0.822 uses plugin API 1.0 without `nt.device.copy`, so the primary path is the read-only textarea and manual copy; the button selects the textarea. Clients that support `nt.device.copy` get direct copying.
 - **The panel is display-only**: it has no interface to open the plugin page and does not call any API that does not exist; the clickable lucky-task entry is on the plugin page.
-- **Screenshots**: the pack allows at most 5 screenshots, so the English UI shares the same Chinese-UI batch; the differences are described above.
+- **Screenshots**: only two are included (the page and the Next panel), both in the light theme; dark mode and the English UI are not shown separately. The English UI shares these Chinese-interface screenshots and only translates labels and sign names.
 - **Repeating tasks**: when a predecessor is a repeating task, the plugin uses the rule in "How real tasks are chosen". If NextTodo's derived-status rules change later, the host's "Next" list remains the source of truth.
 
 ## Development
