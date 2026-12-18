@@ -33,6 +33,9 @@ export type Text = {
   settingsPanel: string;
   settingsShow: string;
   settingsShowSub: string;
+  settingsLink: string;
+  settingsLinkSub: string;
+  luckyStatic: string;
   save: string;
   saved: string;
   saveFailed: string;
@@ -74,6 +77,9 @@ const ZH: Text = {
   settingsPanel: "「接下来」顶部面板",
   settingsShow: "在面板中显示运势",
   settingsShowSub: "关掉后只显示一行「今日运势 · 已隐藏」",
+  settingsLink: "让运势关联今日待办",
+  settingsLinkSub: "开启后，宜第一条和今日幸运任务会引用可做的事项，内容会随你的事项变化；默认关闭，不读取事项",
+  luckyStatic: "今天适合先做一件一直拖着的事",
   save: "保存",
   saved: "已保存",
   saveFailed: "保存失败，请稍后再试",
@@ -115,6 +121,9 @@ const EN: Text = {
   settingsPanel: "“Next” panel",
   settingsShow: "Show fortune in the panel",
   settingsShowSub: "When off, only “Daily Fortune · Hidden” is shown",
+  settingsLink: "Link the fortune to today's tasks",
+  settingsLinkSub: "When on, the first Do item and the lucky task use ready tasks, so they change with your tasks. Off by default; tasks aren't read while off.",
+  luckyStatic: "Today's a good day to finally do that thing you keep putting off.",
   save: "Save",
   saved: "Saved",
   saveFailed: "Couldn't save — please try again",

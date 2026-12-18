@@ -1,5 +1,5 @@
-// The plugin's settings: the fortune style, and whether the «Next» panel shows today's fortune.
-// Changes stay local until Save; only Save writes the config.
+// The plugin's settings: the fortune style, whether to link today's tasks, and whether the
+// «Next» panel shows today's fortune. Changes stay local until Save; only Save writes the config.
 import "./settings.css";
 import { type FortuneConfig, defaultConfig, readConfig, writeConfig } from "./config.ts";
 import type { FortuneStyle } from "./fortune.ts";
@@ -13,6 +13,9 @@ const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>
 const styleHeading = $("#style-heading");
 const styleSelect = $<NtSelect>("#style");
 const styleHint = $("#style-hint");
+const linkLabel = $("#link-label");
+const linkSub = $("#link-sub");
+const linkSwitch = $<NtSwitch>("#link");
 const panelHeading = $("#panel-heading");
 const showLabel = $("#show-label");
 const showSub = $("#show-sub");
@@ -41,6 +44,10 @@ function render() {
   drawOptions(t);
   if (styleSelect.value !== config.style) styleSelect.value = config.style;
   styleHint.textContent = config.style === "sharp" ? t.settingsSharpHint : t.settingsGentleHint;
+  linkLabel.textContent = t.settingsLink;
+  linkSub.textContent = t.settingsLinkSub;
+  linkSwitch.setAttribute("aria-label", t.settingsLink);
+  linkSwitch.checked = config.linkTasks;
   panelHeading.textContent = t.settingsPanel;
   showLabel.textContent = t.settingsShow;
   showSub.textContent = t.settingsShowSub;
@@ -66,12 +73,20 @@ showSwitch.addEventListener("change", () => {
   config = { ...config, showPanel: showSwitch.checked };
 });
 
+linkSwitch.addEventListener("change", () => {
+  config = { ...config, linkTasks: linkSwitch.checked };
+});
+
 save.addEventListener("click", () => void saveSettings());
 
 async function saveSettings() {
   const t = say();
   const style: FortuneStyle = styleSelect.value === "sharp" ? "sharp" : "gentle";
-  const next: FortuneConfig = { style, showPanel: showSwitch.checked };
+  const next: FortuneConfig = {
+    style,
+    showPanel: showSwitch.checked,
+    linkTasks: linkSwitch.checked,
+  };
   try {
     await writeConfig(next);
     config = next;

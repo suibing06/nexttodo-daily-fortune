@@ -1,9 +1,10 @@
 // Daily Fortune engine.
 //
 // Everything here is pure and read-only: no storage, no writes, no timers, no Math.random.
-// The core of a day's fortune (tier, score, hexagram, lucky things, which ready task is picked)
-// is seeded by the local date alone; the style only changes the verse and the 宜 / 忌 pools.
-// Same date + style + tasks + dependencies + clock => deep-equal result.
+// The core of a day's fortune (tier, score, hexagram, lucky things) is seeded by the local date
+// alone; the style only changes the verse and the 宜 / 忌 pools. With `linkTasks` off, no task
+// is read at all: same date + style => the same slip on any device and at any time. Legacy
+// callers that pass tasks without the flag still get the original ready-task picks.
 import {
   HEXAGRAMS,
   JI,
@@ -200,6 +201,11 @@ const pickTierIndex = (date: string): number => {
  * Builds one day's fortune. `clock` defaults to the current local `HH:MM` and is only used
  * to decide whether a task that starts today has started; `date` is "today" for ready checks.
  * `tasks` and `dependencies` are read, never changed.
+ *
+ * `linkTasks` decides whether ready tasks feed 「宜」 and 「幸运任务」. Pass `false` for the
+ * stable, task-free fortune (the plugin's default). Callers that hand in tasks without this
+ * flag keep the original linked behavior for backwards compatibility; the pages always pass
+ * the flag explicitly from the saved config.
  */
 export const buildFortune = (options: {
   date: string;
@@ -207,10 +213,14 @@ export const buildFortune = (options: {
   tasks?: readonly FortuneTask[];
   dependencies?: readonly FortuneDependency[];
   clock?: string;
+  linkTasks?: boolean;
 }): FortuneResult => {
   const { date, style } = options;
-  const tasks = options.tasks ?? [];
-  const dependencies = options.dependencies ?? [];
+  // Only callers that supply tasks but no flag are treated as legacy linked callers. The app
+  // always passes `linkTasks` from config, so its default (false) really doesn't read tasks.
+  const linkTasks = options.linkTasks ?? (options.tasks !== undefined);
+  const tasks = linkTasks ? options.tasks ?? [] : [];
+  const dependencies = linkTasks ? options.dependencies ?? [] : [];
   const clock = options.clock ?? localClockKey();
 
   // --- Core: seeded by the local date only. Switching style never changes any of these. ---
@@ -223,18 +233,21 @@ export const buildFortune = (options: {
 
   // Which ready task goes into 宜 and which becomes the lucky task: also date-seeded, so it
   // does not change with style or clock. When there are at least two ready tasks they differ;
-  // with exactly one, both are that task.
-  const ready = readyTasks(tasks, dependencies, date, clock);
+  // with exactly one, both are that task. With linking off, neither readyTasks nor any task
+  // field is consulted at all — the whole slip comes from the date (and style) only.
   let yiTask: FortuneTask | null = null;
   let luckyTask: FortuneTask | null = null;
-  if (ready.length > 0) {
-    const yiIndex = hash(seedFor(date, "ready:yi")) % ready.length;
-    yiTask = ready[yiIndex];
-    if (ready.length === 1) {
-      luckyTask = ready[0];
-    } else {
-      const others = ready.filter((_, index) => index !== yiIndex);
-      luckyTask = pickOne(others, seedFor(date, "ready:lucky"));
+  if (linkTasks) {
+    const ready = readyTasks(tasks, dependencies, date, clock);
+    if (ready.length > 0) {
+      const yiIndex = hash(seedFor(date, "ready:yi")) % ready.length;
+      yiTask = ready[yiIndex];
+      if (ready.length === 1) {
+        luckyTask = ready[0];
+      } else {
+        const others = ready.filter((_, index) => index !== yiIndex);
+        luckyTask = pickOne(others, seedFor(date, "ready:lucky"));
+      }
     }
   }
 

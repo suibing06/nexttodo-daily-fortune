@@ -1,4 +1,5 @@
-// The fortune page: one stable sign a day, with real ready tasks woven into “宜” and the lucky task.
+// The fortune page: one stable sign a day. Ready tasks are woven into “宜” and the lucky task
+// only when the user opts in with the "Link to today's tasks" setting (off by default).
 import "./style.css";
 import { readConfig } from "./config.ts";
 import {
@@ -107,12 +108,13 @@ function drawList(list: HTMLElement, items: string[], markFirst = false) {
   list.replaceChildren(...nodes);
 }
 
-function drawLuckyTask(result: FortuneResult, t: Text) {
+function drawLuckyTask(result: FortuneResult, t: Text, linkTasks: boolean) {
   if (!result.luckyTask) {
-    const empty = document.createElement("p");
-    empty.className = "task-empty";
-    empty.textContent = t.noTask;
-    taskSlot.replaceChildren(empty);
+    const note = document.createElement("p");
+    // With linking off this is an encouraging line, not a "no task" empty state and not a button.
+    note.className = linkTasks ? "task-empty" : "task-static";
+    note.textContent = linkTasks ? t.noTask : t.luckyStatic;
+    taskSlot.replaceChildren(note);
     return;
   }
   const task = result.luckyTask;
@@ -153,7 +155,7 @@ function applyLabels(t: Text, lang: Lang) {
   copyText.setAttribute("aria-label", t.copyAria);
 }
 
-function draw(result: FortuneResult, t: Text, lang: Lang) {
+function draw(result: FortuneResult, t: Text, lang: Lang, linkTasks: boolean) {
   applyLabels(t, lang);
   date.textContent = dateHeading(result.date, lang);
   tierName.textContent = tierLabel(result.tier.name, lang);
@@ -174,7 +176,7 @@ function draw(result: FortuneResult, t: Text, lang: Lang) {
   luckyNumber.textContent = String(result.luckyNumber);
   luckyObject.textContent = result.luckyObject;
 
-  drawLuckyTask(result, t);
+  drawLuckyTask(result, t, linkTasks);
   verse.textContent = `「${result.verse}」`;
   copyText.value = fortuneText(result, t, lang);
   copyStatus.textContent = "";
@@ -207,7 +209,11 @@ function scheduleMidnight() {
 async function render() {
   const seq = ++renderSeq;
   const config = await readConfig();
-  const data = await loadTasks();
+  if (seq !== renderSeq) return;
+  // The stable default never touches tasks. Only an explicit opt-in reads them.
+  const data = config.linkTasks
+    ? await loadTasks()
+    : { tasks: [] as FortuneTask[], dependencies: [] as { before: string; after: string }[] };
   if (seq !== renderSeq) return;
 
   const now = new Date();
@@ -219,10 +225,11 @@ async function render() {
     tasks: data.tasks,
     dependencies: data.dependencies,
     clock: localClockKey(now),
+    linkTasks: config.linkTasks,
   });
   if (seq !== renderSeq) return;
 
-  draw(result, t, lang);
+  draw(result, t, lang, config.linkTasks);
   scheduleMidnight();
 }
 

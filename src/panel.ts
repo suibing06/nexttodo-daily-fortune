@@ -1,6 +1,6 @@
 // The «Next» panel: one compact line of today's fortune. Pure display — it opens nothing,
 // writes nothing and polls nothing; it draws again when the data or context changes and
-// when the local day turns over.
+// when the local day turns over. It reads tasks only when linking is enabled in settings.
 import "./panel.css";
 import { readConfig } from "./config.ts";
 import {
@@ -56,12 +56,13 @@ function fortuneFor(
   style: FortuneStyle,
   tasks: FortuneTask[],
   dependencies: FortuneDependency[],
+  linkTasks: boolean,
 ): FortuneResult | null {
   try {
-    return buildFortune({ date, style, clock, tasks, dependencies });
+    return buildFortune({ date, style, clock, tasks, dependencies, linkTasks });
   } catch {
     try {
-      return buildFortune({ date, style, clock });
+      return buildFortune({ date, style, clock, linkTasks });
     } catch {
       return null;
     }
@@ -73,7 +74,7 @@ async function render() {
   const now = new Date();
   const date = localDateKey(now);
   const clock = localClockKey(now);
-  const [config, { tasks, dependencies }] = await Promise.all([readConfig(), readTasks()]);
+  const config = await readConfig();
   if (seq !== renderSeq) return;
   const lang = langOf();
   const t = say(lang);
@@ -82,7 +83,12 @@ async function render() {
     drawHidden(t);
     return;
   }
-  const result = fortuneFor(date, clock, config.style, tasks, dependencies);
+  // With linking off the panel reads no tasks at all; 「宜」 first item comes from the pool.
+  const { tasks, dependencies } = config.linkTasks
+    ? await readTasks()
+    : { tasks: [] as FortuneTask[], dependencies: [] as FortuneDependency[] };
+  if (seq !== renderSeq) return;
+  const result = fortuneFor(date, clock, config.style, tasks, dependencies, config.linkTasks);
   if (!result) {
     box.replaceChildren();
     return;

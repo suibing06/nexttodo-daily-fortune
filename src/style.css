@@ -323,7 +323,8 @@ main {
   opacity: 0.7;
 }
 
-.task-empty {
+.task-empty,
+.task-static {
   margin: 0;
   padding: 10px 12px;
   border-radius: var(--nt-radius-small);
