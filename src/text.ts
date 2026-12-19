@@ -154,6 +154,21 @@ export function tierLabel(name: string, lang: Lang): string {
   return lang === "en" ? (TIER_EN[name] ?? name) : name;
 }
 
+/** Visual tier for the panel badge: colour rank, star count and icon shape. Decorative only —
+ *  the tier name stays the source of truth. */
+export type TierStyle = { rank: "supreme" | "great" | "good" | "fair" | "careful"; stars: number; icon: "star" | "slip" | "down" };
+const TIER_STYLE: Record<string, TierStyle> = {
+  上上签: { rank: "supreme", stars: 3, icon: "star" },
+  上签: { rank: "great", stars: 2, icon: "star" },
+  中上签: { rank: "good", stars: 1, icon: "slip" },
+  中签: { rank: "fair", stars: 2, icon: "slip" },
+  需留意: { rank: "careful", stars: 0, icon: "down" },
+};
+
+export function tierStyle(name: string): TierStyle {
+  return TIER_STYLE[name] ?? { rank: "fair", stars: 0, icon: "slip" };
+}
+
 const WEEKDAYS: Record<Lang, string[]> = {
   zh: ["周日", "周一", "周二", "周三", "周四", "周五", "周六"],
   en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],

@@ -12,21 +12,56 @@ import {
   localClockKey,
   localDateKey,
 } from "./fortune.ts";
-import { type Lang, type Text, langOf, say, tierLabel } from "./text.ts";
+import { type Lang, type Text, langOf, say, tierLabel, tierStyle } from "./text.ts";
 
 const box = document.querySelector<HTMLElement>("#panel")!;
 let renderSeq = 0;
 
+/** Decorative SVG for the badge icon, chosen by tier. */
+function sigilSvg(kind: "star" | "slip" | "down"): string {
+  if (kind === "star")
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 8.4l6.1-.8L12 2Z"/></svg>';
+  if (kind === "down")
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>';
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v4a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V3Z"/><path d="M8 9v11a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V9"/><path d="M10 13h4M10 16h4"/></svg>';
+}
+
 function drawFortune(t: Text, lang: Lang, result: FortuneResult) {
+  const style = tierStyle(result.tier.name);
   const row = document.createElement("div");
-  row.className = "fortune";
-  const today = document.createElement("span");
-  today.className = "today";
-  today.textContent = `${t.panelToday} · ${tierLabel(result.tier.name, lang)}`;
-  const action = document.createElement("span");
-  action.className = "do";
-  action.textContent = `${t.panelDo} ${result.yi[0]}`;
-  row.append(today, action);
+  row.className = `fortune tier-${style.rank}`;
+  row.setAttribute("role", "status");
+
+  const sigil = document.createElement("span");
+  sigil.className = "sigil";
+  sigil.innerHTML = sigilSvg(style.icon);
+
+  const body = document.createElement("span");
+  body.className = "body";
+  const top = document.createElement("span");
+  top.className = "top";
+  const day = document.createElement("span");
+  day.className = "day";
+  day.textContent = t.panelToday;
+  const badge = document.createElement("span");
+  badge.className = "badge";
+  badge.textContent = tierLabel(result.tier.name, lang);
+  if (style.stars > 0) {
+    const stars = document.createElement("span");
+    stars.className = "stars";
+    stars.textContent = "★".repeat(style.stars);
+    badge.append(stars);
+  }
+  top.append(day, badge);
+  const yi = document.createElement("span");
+  yi.className = "yi";
+  const key = document.createElement("span");
+  key.className = "key";
+  key.textContent = t.panelDo;
+  yi.append(key, document.createTextNode(result.yi[0] ?? ""));
+  body.append(top, yi);
+
+  row.append(sigil, body);
   box.replaceChildren(row);
 }
 

@@ -5,7 +5,7 @@
     "en": "A daily fortune with do's and don'ts, a luck score and a lucky task — just for fun"
   },
   "author": { "name": "suibing06", "url": "https://github.com/suibing06" },
-  "version": "1.1.0",
+  "version": "1.1.1",
   "api": "1.0",
   "categories": ["tool"],
   "icon": "icon.svg",

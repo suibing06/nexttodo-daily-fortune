@@ -1,44 +1,171 @@
+/* The «Next» panel fortune card. All colours derive from theme variables so any theme fits. */
 body {
   margin: 0;
   background: transparent;
 }
 
 .fortune {
+  --accent: var(--nt-primary);
+  --accent-soft: color-mix(in srgb, var(--nt-primary) 11%, var(--nt-group));
+  --accent-border: color-mix(in srgb, var(--nt-primary) 34%, var(--nt-group));
+  --glow: color-mix(in srgb, var(--nt-primary) 14%, transparent);
+  position: relative;
   display: flex;
-  align-items: baseline;
-  gap: 8px;
+  align-items: center;
+  gap: 10px;
   min-width: 0;
-  padding: 8px var(--nt-space);
+  padding: 9px 13px;
   border-radius: var(--nt-radius);
-  background: var(--nt-group);
+  background: linear-gradient(100deg, var(--nt-group), color-mix(in srgb, var(--nt-primary) 5%, var(--nt-group)));
+  border: 1px solid var(--accent-border);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--nt-primary) 10%, transparent);
   color: var(--nt-text);
-  font-size: 14px;
-  line-height: 1.45;
+  overflow: hidden;
 }
 
-.fortune .today {
+/* left colour rail + soft glow, like a title plaque */
+.fortune::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--accent);
+}
+.fortune::after {
+  content: "";
+  position: absolute;
+  right: -26px;
+  top: -34px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--glow);
+  pointer-events: none;
+}
+.fortune > * {
+  position: relative;
+  z-index: 1;
+}
+
+.fortune .sigil {
   flex: none;
-  font-weight: 500;
-  white-space: nowrap;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+.fortune .sigil svg {
+  width: 21px;
+  height: 21px;
 }
 
-.fortune .do {
+.fortune .body {
   flex: 1 1 auto;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.fortune .top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.fortune .day {
+  flex: none;
+  font-size: 11px;
+  font-weight: 500;
   color: var(--nt-text-variant);
+}
+.fortune .badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 4px 9px;
+  border-radius: 20px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+}
+.fortune .stars {
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+.fortune .yi {
+  font-size: 13px;
+  color: var(--nt-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.fortune .yi .key {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  border-radius: 5px;
+  padding: 1px 5px;
+  margin-right: 6px;
+  background: var(--accent-soft);
+}
 
-/* Hidden: a quiet line in the flow of the list, like the bare rows of other panels. */
+/* Five tiers: derive each accent from a theme colour so strict check passes. */
+.fortune.tier-supreme {
+  --accent: var(--nt-primary);
+  --accent-soft: color-mix(in srgb, var(--nt-primary) 14%, var(--nt-group));
+  --accent-border: color-mix(in srgb, var(--nt-primary) 46%, var(--nt-group));
+  --glow: color-mix(in srgb, var(--nt-primary) 20%, transparent);
+}
+.fortune.tier-great {
+  --accent: var(--nt-error);
+  --accent-soft: color-mix(in srgb, var(--nt-error) 11%, var(--nt-group));
+  --accent-border: color-mix(in srgb, var(--nt-error) 36%, var(--nt-group));
+  --glow: color-mix(in srgb, var(--nt-error) 15%, transparent);
+}
+.fortune.tier-good {
+  --accent: var(--nt-warn);
+  --accent-soft: color-mix(in srgb, var(--nt-warn) 13%, var(--nt-group));
+  --accent-border: color-mix(in srgb, var(--nt-warn) 40%, var(--nt-group));
+  --glow: color-mix(in srgb, var(--nt-warn) 16%, transparent);
+}
+.fortune.tier-fair {
+  --accent: var(--nt-primary);
+  --accent-soft: color-mix(in srgb, var(--nt-primary) 9%, var(--nt-group));
+  --accent-border: color-mix(in srgb, var(--nt-primary) 30%, var(--nt-group));
+  --glow: color-mix(in srgb, var(--nt-primary) 11%, transparent);
+}
+.fortune.tier-careful {
+  --accent: var(--nt-neutral);
+  --accent-soft: color-mix(in srgb, var(--nt-neutral) 12%, var(--nt-group));
+  --accent-border: color-mix(in srgb, var(--nt-neutral) 38%, var(--nt-group));
+  --glow: color-mix(in srgb, var(--nt-neutral) 14%, transparent);
+}
+
+/* Hidden: a quiet line in the flow of the list. */
 .fortune.hidden {
   padding: 8px 0;
   background: transparent;
   font-size: 13px;
   color: var(--nt-text-variant);
+  border: 0;
+  box-shadow: none;
 }
-
+.fortune.hidden::before,
+.fortune.hidden::after {
+  display: none;
+}
 .fortune .line {
   flex: 1 1 auto;
   min-width: 0;
