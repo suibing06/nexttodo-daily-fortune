@@ -6,9 +6,13 @@ Open NextTodo each day and draw today's fortune slip: a rating, a luck score, th
 
 | Daily Fortune page | Top of Next panel |
 | :---: | :---: |
-| ![Daily Fortune page: rating, luck score, do and avoid, lucky things and today's lucky task](screenshots/01-fortune-light.jpg) | ![Compact fortune panel at the top of Next](screenshots/02-panel-light.jpg) |
+| ![Daily Fortune page: rating, luck score, do and avoid, lucky things and today's lucky task](screenshots/01-fortune-light.png) | ![Fortune plaque at the top of Next](screenshots/02-panel-light.png) |
 
-Both are real NextTodo screenshots in the light theme. They show the Chinese interface; the English UI translates the buttons, labels and sign names, while the fortune content stays Chinese (see Notes).
+| Settings |
+| :---: |
+| ![Settings: display, style, task linking and panel switches](screenshots/03-settings-light.png) |
+
+All three are real NextTodo screenshots in the light theme. They show the Chinese interface; the English UI translates the buttons, labels and sign names, while the fortune content stays Chinese (see Notes).
 
 ## Features
 
@@ -62,13 +66,13 @@ The chain below runs only when "Link the fortune to today's tasks" is turned on 
 
 ## Notes
 
-- **Stable by default, linking is optional**: since v1.1.0 no tasks are read by default and the whole slip depends only on the local date and style. The screenshots above are from v1.0.0 and show the linked mode, where the first "Do" item and the lucky task point at real tasks; they were not updated in this round. Turning on the setting restores that behavior.
+- **Stable by default, linking is optional**: since v1.1.0 no tasks are read by default and the whole slip depends only on the local date and style. The screenshots above are real v1.1.1 captures. Turning on the setting makes the first "Do" item and the lucky task point at real tasks.
 - **English UI**: buttons, labels and rating names (Supreme / Great / Good / Fair / Careful) are translated; verses, Do / Avoid items, lucky color / number / object, hexagram and task titles remain Chinese. This is the "content falls back to Chinese" option allowed by the spec, and is stated here.
 - **Luck score is 25–100**: the five rating ranges start at 25 (Careful 25–44); there is no 0–24 band.
 - **The copied text omits the lucky task** to match the five-line format in the spec; the lucky task is still clickable on the page.
 - **The current API has no clipboard**: NextTodo 1.0.822 uses plugin API 1.0 without `nt.device.copy`, so the primary path is the read-only textarea and manual copy; the button selects the textarea. Clients that support `nt.device.copy` get direct copying.
 - **The panel is display-only**: it has no interface to open the plugin page and does not call any API that does not exist; the clickable lucky-task entry is on the plugin page.
-- **Screenshots**: only two are included (the page and the Next panel), both in the light theme; dark mode and the English UI are not shown separately. The English UI shares these Chinese-interface screenshots and only translates labels and sign names.
+- **Screenshots**: three are included (the page, the Next panel and the settings page), all in the light theme; dark mode and the English UI are not shown separately. The English UI shares these Chinese-interface screenshots and only translates labels and sign names.
 - **Repeating tasks**: when a predecessor is a repeating task, the plugin uses the rule in "How real tasks are chosen". If NextTodo's derived-status rules change later, the host's "Next" list remains the source of truth.
 
 ## Development

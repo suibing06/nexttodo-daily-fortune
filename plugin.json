@@ -5,13 +5,14 @@
     "en": "A daily fortune with do's and don'ts, a luck score and a lucky task — just for fun"
   },
   "author": { "name": "suibing06", "url": "https://github.com/suibing06" },
-  "version": "1.1.1",
+  "version": "1.1.2",
   "api": "1.0",
   "categories": ["tool"],
   "icon": "icon.svg",
   "screenshots": [
-    "screenshots/01-fortune-light.jpg",
-    "screenshots/02-panel-light.jpg"
+    "screenshots/01-fortune-light.png",
+    "screenshots/02-panel-light.png",
+    "screenshots/03-settings-light.png"
   ],
   "screens": ["phone", "computer"],
   "permissions": ["read"],
